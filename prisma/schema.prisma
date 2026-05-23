@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User { 
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  refreshTokens RefreshToken[]
+} 
+
+model RefreshToken {
+  id        String    @id @default(uuid())  // The opaque token value sent to the client
+  userId    String
+  familyId  String                          // Groups tokens from the same login session
+  expiresAt DateTime
+  usedAt    DateTime?                       // Null = still valid. Set = already rotated.
+  createdAt DateTime  @default(now())
+
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])                       // Fast family invalidation on reuse detection
+  @@index([expiresAt])                      // Fast purge of expired tokens
+}
+

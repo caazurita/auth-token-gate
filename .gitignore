@@ -1,0 +1,23 @@
+node_modules
+
+# Keep environment variables out of version control
+.env
+.env.local
+.env.production
+.env.development
+
+# TypeScript build output
+dist/
+
+# Prisma generated client
+/src/generated/prisma
+
+# Log files
+*.log
+npm-debug.log*
+
+# macOS metadata
+.DS_Store
+
+# Test coverage (if you add tests later)
+coverage/
