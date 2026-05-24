@@ -1,4 +1,4 @@
-import { prisma } from "../../../user/infrastructure/prisma/client";
+import { prisma } from "../../../user";
 import { IRefreshToken } from "../../domain/RefreshToken";
 import { RefreshTokenRepository } from "../../domain/RefreshTokenRepository";
 

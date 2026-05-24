@@ -1,10 +1,7 @@
 import { Router } from "express";
-import auth from "./auth";
+import { authRouter } from "../lib/hexagonal/compositionRoot";
 
 let router = Router();
-router.get("/", (req, res) => {
-  res.json({ message: "Welcome to the Auth Token Gate API" });
-});
-router.use("/auth", auth);
+router.use("/auth", authRouter);
 
 export default router;

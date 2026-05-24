@@ -1,13 +1,6 @@
 import { NextFunction, Request, Response } from "express";
-import { CreateUser } from "../../../../user";
-import { Login } from "../../../app/Login";
 import { v4 as uuidv4 } from "uuid";
-import {
-  DomainError,
-  UserAlreadyExistsError,
-  InvalidCredentialsError,
-} from "../../../domain/errors";
-import { Register } from "../../../app/Register";
+import { loginHandler, registerHandler } from "../../../compositor";
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
@@ -17,15 +10,10 @@ const COOKIE_OPTIONS = {
 };
 
 export class ExpressAuthController {
-  constructor(
-    private readonly registerHandler: Register,
-    private readonly loginService: Login,
-  ) {}
-
   async register(req: Request, res: Response, next: NextFunction) {
     try {
       const { name, email, password } = req.body;
-      const response = await this.registerHandler.run({ name, email, password });
+      const response = await registerHandler.run({ name, email, password });
       return res.json(response);
     } catch (error) {
       next(error);
@@ -38,7 +26,7 @@ export class ExpressAuthController {
       const familyId = uuidv4();
       const newTokenId = uuidv4();
 
-      const response = await this.loginService.run(
+      const response = await loginHandler.run(
         { email, password },
         newTokenId,
         familyId,
