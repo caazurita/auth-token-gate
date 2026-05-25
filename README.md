@@ -275,7 +275,7 @@ Protected endpoint — validates the current session. Requires either:
 ```ts
 import express from "express";
 import cookieParser from "cookie-parser";
-import { authRouter } from "auth-token-gate";
+import { authRouter } from "../lib/hexagonal/compositionRoot";
 
 const app = express();
 
@@ -292,7 +292,7 @@ Use the `checkSession` middleware to protect any endpoint:
 
 ```ts
 import { Router } from "express";
-import { checkSession } from "auth-token-gate";
+import { checkSession } from "../lib/hexagonal/compositionRoot";
 
 const router = Router();
 
